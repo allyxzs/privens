@@ -1,6 +1,6 @@
 {
   "name": "privens",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Privens — Auditor de privacidade digital (extensão de navegador em TypeScript, React e WebExtensions API)",
   "private": true,
   "type": "module",

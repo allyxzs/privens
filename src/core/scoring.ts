@@ -14,8 +14,16 @@ export interface AuditInput {
   permissions: PermissionAuditItem[];
 }
 
+function plural(count: number, singular: string, pluralForm: string): string {
+  return count === 1 ? singular : pluralForm;
+}
+
 export function calculatePrivacyScore(input: AuditInput): PrivacyScoreResult {
-  const trackerPenaltyRaw = input.trackers.reduce((acc, tracker) => {
+  // Um mesmo rastreador contado duas vezes (ex.: subdomínios diferentes do
+  // mesmo padrão) não pode penalizar em dobro: vale um por domínio.
+  const uniqueTrackers = [...new Map(input.trackers.map((t) => [t.domain, t])).values()];
+
+  const trackerPenaltyRaw = uniqueTrackers.reduce((acc, tracker) => {
     if (tracker.risk === "high") return acc + 10;
     if (tracker.risk === "medium") return acc + 6;
     return acc + 3;
@@ -53,9 +61,9 @@ export function calculatePrivacyScore(input: AuditInput): PrivacyScoreResult {
       maxPenalty: 40,
       penalty: trackerPenalty,
       summary:
-        input.trackers.length === 0
+        uniqueTrackers.length === 0
           ? "Nenhum rastreador conhecido detectado."
-          : `${input.trackers.length} rastreador(es) identificados neste domínio.`,
+          : `${uniqueTrackers.length} ${plural(uniqueTrackers.length, "rastreador identificado", "rastreadores identificados")} neste domínio.`,
     },
     {
       id: "cookies",
@@ -64,15 +72,17 @@ export function calculatePrivacyScore(input: AuditInput): PrivacyScoreResult {
       penalty: cookiePenalty,
       summary:
         thirdPartyCookies === 0 && insecurePersistent === 0
-          ? `${input.cookies.length} cookie(s) primários sem alertas.`
-          : `${thirdPartyCookies} de terceiros e ${insecurePersistent} persistente(s) sem Secure.`,
+          ? input.cookies.length === 0
+            ? "Nenhum cookie encontrado."
+            : `${input.cookies.length} ${plural(input.cookies.length, "cookie primário", "cookies primários")} sem alertas.`
+          : `${thirdPartyCookies} de terceiros e ${insecurePersistent} ${plural(insecurePersistent, "persistente", "persistentes")} sem Secure.`,
     },
     {
       id: "requests",
       label: "Requisições externas",
       maxPenalty: 20,
       penalty: requestPenalty,
-      summary: `${thirdPartyDomains} domínio(s) externo(s) acionados durante o carregamento.`,
+      summary: `${thirdPartyDomains} ${plural(thirdPartyDomains, "domínio externo acionado", "domínios externos acionados")} durante o carregamento.`,
     },
     {
       id: "permissions",
@@ -82,7 +92,7 @@ export function calculatePrivacyScore(input: AuditInput): PrivacyScoreResult {
       summary:
         requestedPermissions.length === 0
           ? "Nenhuma permissão sensível solicitada."
-          : `${requestedPermissions.length} permissão(ões) solicitada(s) pelo site.`,
+          : `${requestedPermissions.length} ${plural(requestedPermissions.length, "permissão com decisão registrada", "permissões com decisão registrada")} (concedida ou negada).`,
     },
   ];
 

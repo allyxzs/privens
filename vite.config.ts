@@ -10,6 +10,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         popup: resolve(__dirname, "popup.html"),
+        demo: resolve(__dirname, "demo.html"),
         background: resolve(__dirname, "src/background/service-worker.ts"),
         "permissions-monitor": resolve(__dirname, "src/content/permissions-monitor.ts"),
       },

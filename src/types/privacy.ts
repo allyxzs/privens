@@ -17,6 +17,8 @@ export interface TrackerMatch {
 export interface CookieAuditItem {
   name: string;
   domain: string;
+  /** Caminho do cookie — distingue cookies homônimos no mesmo domínio. */
+  path?: string;
   isThirdParty: boolean;
   isPersistent: boolean;
   secure: boolean;
@@ -43,6 +45,11 @@ export interface PermissionAuditItem {
     | "persistent-storage";
   label: string;
   state: "granted" | "prompt" | "denied";
+  /**
+   * `true` quando já existe uma decisão (concedida/negada) — sinal de que o
+   * site pediu a permissão em algum momento. A Permissions API não expõe o
+   * pedido em si; ver limites no README.
+   */
   requestedBySite: boolean;
   sensitivity: "low" | "medium" | "high";
 }

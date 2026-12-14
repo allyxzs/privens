@@ -1,20 +1,20 @@
 :root {
-  --background: #f5f8f6;
+  --background: #eef4f1;
   --card: #ffffff;
-  --foreground: #17233a;
-  --muted: #f0f3f7;
-  --muted-foreground: #66728a;
-  --border: #e1e7f0;
-  --primary: #2563eb;
+  --foreground: #10231f;
+  --muted: #e8efec;
+  --muted-foreground: #4f655e;
+  --border: #d5e0da;
+  --primary: #0b6e57;
   --primary-foreground: #ffffff;
-  --primary-soft: #edf2ff;
+  --primary-soft: #e2f2ec;
   --good: #16845b;
   --good-soft: #eaf8f1;
   --warn: #a8610b;
   --warn-soft: #fff5df;
   --bad: #c74747;
   --bad-soft: #fff0f0;
-  --logo-accent: #80c8f5;
+  --logo-accent: #37c79a;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: var(--foreground);
   background: var(--background);
@@ -92,7 +92,7 @@ button { color: inherit; }
 .request-main strong, .report-main strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); }
 .report-card { width: 100%; text-align: left; cursor: pointer; }
 .report-card:hover { background: var(--muted); }
-.report-card.selected { border-color: #bdcafa; background: var(--primary-soft); }
+.report-card.selected { border-color: #8fd3bd; background: var(--primary-soft); }
 .report-card > svg { flex: 0 0 auto; color: var(--muted-foreground); }
 .empty-state { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 32px 20px; border: 1px dashed var(--border); border-radius: 16px; color: var(--good); text-align: center; }
 .empty-state p { max-width: 250px; color: var(--muted-foreground); font-size: 11px; line-height: 1.5; }
@@ -109,3 +109,54 @@ button { color: inherit; }
 .local-note { display: inline-flex; align-items: center; gap: 5px; margin-top: 22px; color: var(--good); font-size: 10px; font-weight: 700; }
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--border); }
+
+
+/* --- 1.1.0: acessibilidade, tema escuro e novos controles --- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+.spin { animation: privens-spin 1s linear infinite; }
+@keyframes privens-spin { to { transform: rotate(360deg); } }
+.empty-illustration-warn { color: var(--warn); background: var(--warn-soft); }
+.empty-app code { font-family: ui-monospace, monospace; font-size: 11px; }
+.search-box { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--muted-foreground); }
+.search-box input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 12px; }
+.search-box input:focus { outline: none; }
+.search-box:focus-within { outline: 3px solid var(--primary); outline-offset: 2px; }
+.report-open { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
+.report-open > svg { flex: 0 0 auto; color: var(--muted-foreground); }
+.icon-btn { flex: 0 0 auto; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 9px; background: transparent; color: var(--muted-foreground); cursor: pointer; }
+.icon-btn:hover { background: var(--bad-soft); color: var(--bad); }
+.btn-ghost { background: var(--muted); color: var(--foreground); }
+.btn-danger { background: var(--bad); color: #fff; }
+.btn-block { width: 100%; justify-content: center; margin-top: 10px; padding: 10px 11px; }
+.confirm-card p { color: var(--foreground); font-size: 12px; }
+.confirm-actions { display: flex; gap: 8px; margin-top: 11px; }
+.score-card { position: relative; overflow: hidden; }
+.score-card::after { content: ""; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%; border: 22px solid color-mix(in srgb, var(--primary) 9%, transparent); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation-duration: 2.4s; }
+  .tab { transition: none; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1512;
+    --card: #12201b;
+    --foreground: #e7f2ed;
+    --muted: #1a2c25;
+    --muted-foreground: #9db8ae;
+    --border: #243a32;
+    --primary: #2fbf97;
+    --primary-foreground: #06231b;
+    --primary-soft: #143129;
+    --good: #3ecf9b;
+    --good-soft: #123528;
+    --warn: #e8a94e;
+    --warn-soft: #372a14;
+    --bad: #f08080;
+    --bad-soft: #3a1d1d;
+    --logo-accent: #37c79a;
+  }
+  .report-card.selected { border-color: #2fbf97; }
+}
+/* Na página de demonstração o popup vive dentro de uma moldura: sem largura fixa. */
+body:has(.wrap) { width: auto; min-height: 100vh; }
